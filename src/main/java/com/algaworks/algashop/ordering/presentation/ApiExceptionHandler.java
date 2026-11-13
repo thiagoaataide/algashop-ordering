@@ -59,8 +59,8 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
 
-    @ExceptionHandler(DomainExcpetion.class)
-    public ProblemDetail handleDomainException(DomainExcpetion e){
+    @ExceptionHandler({DomainExcpetion.class, UnprocessableEntityException.class})
+    public ProblemDetail handleUnprocessableEntityException(Exception e){
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.UNPROCESSABLE_ENTITY);
         problemDetail.setTitle("Unprocessable Entity");
         problemDetail.setDetail(e.getMessage());

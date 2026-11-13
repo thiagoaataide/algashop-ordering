@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -41,10 +42,11 @@ public class BuyNowApplicationService {
         PaymentMethod paymentMethod = PaymentMethod.valueOf(input.getPaymentMethod());
         CustomerId customerId = new CustomerId(input.getCustomerId());
         Quantity quantity = new Quantity(input.getQuantity());
+        ProductId productId = new ProductId(input.getProductId());
 
-        Customer customer = customers.ofId(customerId).orElseThrow(() -> new CustomerNotFoundException());
+        Customer customer = customers.ofId(customerId).orElseThrow(() -> new CustomerNotFoundException(customerId));
 
-        Product product = findProductById(new ProductId(input.getProductId()));
+        Product product = findProductById(productId);
 
         var shippingCalculationResult = calculateShippingCost(input.getShipping());
 
@@ -72,6 +74,6 @@ public class BuyNowApplicationService {
 
     private Product findProductById(ProductId productId) {
         return productCatalogService.ofId(productId)
-                .orElseThrow(()-> new ProductNotFoundException());
+                .orElseThrow(()-> new ProductNotFoundException(productId));
     }
 }
