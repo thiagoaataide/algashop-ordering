@@ -16,10 +16,10 @@ public class ShoppingService {
 
     public ShoppingCart startShopping(CustomerId customerId){
         if(!customers.exists(customerId)) {
-            throw new CustomerNotFoundException();
+            throw new CustomerNotFoundException(customerId);
         }
 
-        shoppingCarts.ofCustomer(customerId).ifPresent(shoppingCart -> {throw new CustomerAlreadyHaveShoppingCartException();});
+        shoppingCarts.ofCustomer(customerId).ifPresent(shoppingCart -> {throw new CustomerAlreadyHaveShoppingCartException(customerId);});
 
         return ShoppingCart.startShopping(customerId);
     }

@@ -1,0 +1,21 @@
+{
+  "id" : "c9d594e1-3b8c-4879-9fdc-28178cc163b1",
+  "request" : {
+    "url" : "/api/v1/products/c5f7ea67-cf06-4574-aaeb-b3df0ad4baa4",
+    "method" : "GET",
+    "headers" : {
+      "Accept" : {
+        "matches" : "application/json.*"
+      }
+    }
+  },
+  "response" : {
+    "status" : 404,
+    "body" : "{\"instance\":\"{{{request.path}}}\",\"type\":\"/errors/not-found\",\"title\":\"Not found\"}",
+    "headers" : {
+      "Content-Type" : "application/problem+json"
+    },
+    "transformers" : [ "response-template", "spring-cloud-contract" ]
+  },
+  "uuid" : "c9d594e1-3b8c-4879-9fdc-28178cc163b1"
+}

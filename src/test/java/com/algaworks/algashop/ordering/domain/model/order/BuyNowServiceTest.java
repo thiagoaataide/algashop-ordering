@@ -107,7 +107,7 @@ class BuyNowServiceTest {
         )).thenReturn(2L);
 
         Product product = ProductTestDataBuilder.aProduct().build();
-        Customer customer = CustomerTestDataBuilder.existingCustomer().loyaltyPoints(new LoyaltyPoints(100)).build();
+        Customer customer = CustomerTestDataBuilder.existingCustomer().loyaltyPoints(new LoyaltyPoints(200)).build();
         Billing billingInfo = OrderTestDataBuilder.aBilling();
         Shipping shippingInfo = OrderTestDataBuilder.aShipping();
         Quantity quantity = new Quantity(3);

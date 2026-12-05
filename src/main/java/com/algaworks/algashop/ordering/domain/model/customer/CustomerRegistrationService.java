@@ -35,9 +35,9 @@ public class CustomerRegistrationService {
         customer.changeEmail(newEmail);
     }
 
-    private void verifyEmailUniqueness(Email email, CustomerId id) {
-        if(!customers.isEmailUnique(email, id)){
-            throw new CustomerEmailIsInUseException();
+    private void verifyEmailUniqueness(Email email, CustomerId customerId) {
+        if(!customers.isEmailUnique(email, customerId)){
+            throw new CustomerEmailIsInUseException(customerId);
         }
     }
 }

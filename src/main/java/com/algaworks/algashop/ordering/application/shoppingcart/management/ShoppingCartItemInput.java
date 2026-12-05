@@ -22,6 +22,6 @@ public class ShoppingCartItemInput {
     @NotNull
     private UUID productId;
 
-    @NotNull
+    //alimentado via path variable
     private UUID shoppingCartId;
 }
